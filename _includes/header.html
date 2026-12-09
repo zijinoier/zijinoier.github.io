@@ -4,20 +4,9 @@
   <nav id="navbar"
     class="navbar navbar-light navbar-expand-sm {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}">
     <div class="container">
-      <a class="navbar-brand title font-weight-lighter" href="{{ site.baseurl }}/">
-        {%- if site.title == "blank" -%}
-        {%- if site.first_name -%}
-        <span class="font-weight-bold">{{- site.first_name -}}&nbsp;</span>
-        {%- endif -%}
-        {%- if site.middle_name -%}
-        {{- site.middle_name -}}&nbsp;
-        {%- endif -%}
-        {%- if site.last_name -%}
-        {{- site.last_name -}}
-        {%- endif -%}
-        {%- else -%}
-        {{- site.title -}}
-        {%- endif -%}
+      <a class="navbar-brand site-wordmark" href="{{ '/' | relative_url }}">
+        <img src="{{ '/assets/img/wen-mark.svg' | relative_url }}" alt="" width="25" height="25">
+        <span>{% if site.title == "blank" %}{{ site.first_name }} {% if site.middle_name %}{{ site.middle_name }} {% endif %}{{ site.last_name }}{% else %}{{ site.title }}{% endif %}</span>
       </a>
       <!-- Navbar Toggle -->
       <button class="navbar-toggler collapsed ml-auto" type="button" data-toggle="collapse" data-target="#navbarNav"
@@ -39,7 +28,7 @@
 
           <!-- About -->
           <li class="nav-item {% if page.permalink == '/' %}active{% endif %}">
-            <a class="nav-link" href="{{ '/' | relative_url }}">{{ about_title }}
+            <a class="nav-link" href="{{ '/' | relative_url }}"{% if page.permalink == '/' %} aria-current="page"{% endif %}>{{ about_title }}
               {%- if page.permalink == '/' -%}
               <span class="sr-only">(current)</span>
               {%- endif -%}
@@ -48,7 +37,7 @@
           {% if site.blog_nav_title %}
           <!-- Blog -->
           <li class="nav-item {% if page.url contains 'blog' %}active{% endif %}">
-            <a class="nav-link" href="{{ '/blog/' | relative_url }}">{{ site.blog_nav_title }}
+            <a class="nav-link" href="{{ '/blog/' | relative_url }}"{% if page.url contains 'blog' %} aria-current="page"{% endif %}>{{ site.blog_nav_title }}
               {%- if page.url contains 'blog' -%}
               <span class="sr-only">(current)</span>
               {%- endif -%}
@@ -80,7 +69,7 @@
           </li>
           {%- else %}
           <li class="nav-item {% if page.title == p.title %}active{% endif %}">
-            <a class="nav-link" href="{{ p.url | relative_url }}">{{ p.title }}
+            <a class="nav-link" href="{{ p.url | relative_url }}"{% if page.url == p.url %} aria-current="page"{% endif %}>{{ p.title }}
               {%- if page.title == p.title -%}
               <span class="sr-only">(current)</span>
               {%- endif -%}

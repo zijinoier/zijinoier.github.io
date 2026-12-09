@@ -1,3 +1,18 @@
-<div class="publications home-publications">
-  {% bibliography -f {{ site.scholar.bibliography }} -q @*[homepage=true]* %}
+<div class="home-works">
+  {% for work in page.featured_work %}
+    <article class="home-work">
+      <div class="work-copy">
+        <div class="work-heading">
+          <h3>{{ work.name }}</h3>
+          <span class="home-meta">{{ work.venue }}</span>
+        </div>
+        <p>{{ work.summary }}</p>
+      </div>
+      <div class="home-links work-links">
+        {% for link in work.links %}
+          <a href="{{ link.url }}" aria-label="{{ work.name }} {{ link.label | downcase }}">{{ link.label }}</a>
+        {% endfor %}
+      </div>
+    </article>
+  {% endfor %}
 </div>

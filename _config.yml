@@ -9,12 +9,14 @@ last_name: Wen
 email:  # your email address
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
   Personal website of Licheng Wen, a researcher working on AI agents, continual learning, and adaptive decision-making systems.
-footer_text: Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme. # text displayed in the footer section (supports HTML)
+footer_text: '<a href="https://jekyllrb.com/">Jekyll</a> / <a href="https://github.com/alshedivat/al-folio">al-folio</a>'
 
 keywords: wen licheng, licheng, jekyll, academic-website, personal website, portfolio-website # add your own keywords or leave empty
 
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
-icon: 👨‍💻 # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
+icon: wen-mark.svg
+icon_fallback: /favicon.ico
+apple_touch_icon: /assets/img/wen-touch.png
 
 url: https://wenlc.cn # the base hostname & protocol for your site
 baseurl: # the subpath of your site, e.g. /blog/
@@ -102,9 +104,6 @@ instagram_id:
 facebook_id:
 youtube_id:
 discord_id: # your discord id (18-digit unique numerical identifier)
-
-contact_note: >
-  Email is the best way to reach me: wenlicheng [at] pjlab dot org dot cn
 
 # -----------------------------------------------------------------------------
 # Analytics and search engine verification
