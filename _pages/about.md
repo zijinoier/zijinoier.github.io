@@ -2,9 +2,9 @@
 layout: about
 title: About
 permalink: /
-subtitle: "I build AI agents that learn from experience"
+subtitle: "I build AI agents that *learn as they work.*"
 
-hero_note: "Build agents that improve through interaction, feedback, and verification."
+hero_note: "I study how agents use feedback to catch mistakes, verify fixes, and do better on the next task."
 
 profile:
   image: hero-portrait-887.webp

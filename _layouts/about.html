@@ -5,12 +5,12 @@ layout: fine-hatching
   <div class="hero-body">
     <div class="hero-text">
       <h1 class="giant">{{ site.first_name }} {% if site.middle_name %}{{ site.middle_name }} {% endif %}{{ site.last_name }}</h1>
-      <p class="tagline">{{ page.subtitle }}</p>
+      <p class="tagline">{{ page.subtitle | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
       <p class="sub">{{ page.hero_note }}</p>
       <div class="actions">
         <a class="btn btn-ink" href="#work">My work</a>
-        {% if site.github_username %}<a class="btn" href="https://github.com/{{ site.github_username }}">GitHub</a>{% endif %}
-        {% if page.social %}<a class="btn" href="#contact">Contact</a>{% endif %}
+        {% if site.github_username %}<a class="mono action-link" href="https://github.com/{{ site.github_username }}">GitHub</a>{% endif %}
+        {% if page.social %}<a class="mono action-link" href="#contact">Contact</a>{% endif %}
       </div>
     </div>
     <figure class="portrait">
@@ -79,7 +79,7 @@ layout: fine-hatching
         <a class="talk" href="{{ talk.url }}">
           <span class="mono">{{ talk.venue }} {{ talk.date }}</span>
           <span class="talk-title">{{ talk.title }}</span>
-          <span class="mono talk-cta">Watch on YouTube →</span>
+          <span class="mono talk-cta">Watch on YouTube</span>
         </a>
         <button class="video" type="button" data-embed="{{ talk.embed | escape }}" aria-label="Play talk: {{ talk.title | escape }}">
           <canvas class="fill" data-shape="screen" aria-hidden="true"></canvas>

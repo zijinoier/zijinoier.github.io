@@ -7,6 +7,13 @@
   font-display: swap;
 }
 @font-face {
+  font-family: Crimson Pro;
+  src: url(../fonts/crimson-pro/latin-400-italic.woff2) format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
   font-family: Commit Mono;
   src: url(../fonts/commit-mono/regular.woff2) format("woff2");
   font-weight: 400;
@@ -47,6 +54,7 @@
   border: 0 solid;
 }
 button {
+  cursor: pointer;
   color: inherit;
   background: transparent;
   border-radius: 0;
@@ -200,6 +208,7 @@ a {
   display: grid;
 }
 .hero-text {
+  isolation: isolate;
   align-self: center;
   max-width: 600px;
   padding: clamp(48px, 6vw, 96px) 0;
@@ -213,17 +222,54 @@ a {
   font-weight: 400;
   line-height: 1.2;
 }
+.hero .tagline {
+  color: var(--ink);
+  font-size: clamp(1.875rem, 3.15vw, 3rem);
+  line-height: 1.08;
+  margin-bottom: 24px;
+}
+.hero .tagline em {
+  display: block;
+  color: var(--blue);
+  font-size: 1.12em;
+}
 .sub {
   font-size: var(--s-body);
   color: var(--soft);
-  max-width: 34ch;
+  max-width: 42ch;
+  text-wrap: balance;
   margin: 0 0 36px;
   line-height: 1.6;
 }
 .actions {
-  flex-wrap: wrap;
-  gap: 12px;
   display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: clamp(20px, 2.4vw, 36px);
+}
+.action-link {
+  padding: 12px 0;
+  color: var(--blue);
+  text-transform: uppercase;
+}
+.actions a::after,
+.paper-body .links a::after,
+.talk-cta::after {
+  content: "↗" / "";
+  display: inline-block;
+  margin-left: 0.48em;
+  transition: transform 0.2s ease;
+}
+.actions a[href^="#"]::after {
+  content: "↓" / "";
+}
+.actions a:is(:hover, :focus-visible)::after,
+.paper-body .links a:is(:hover, :focus-visible)::after,
+.talk:is(:hover, :focus-visible) .talk-cta::after {
+  transform: translate(2px, -2px);
+}
+.actions a[href^="#"]:is(:hover, :focus-visible)::after {
+  transform: translateY(2px);
 }
 .btn {
   font-family: var(--mono);
@@ -239,19 +285,23 @@ a {
     color 0.2s,
     border-color 0.2s;
 }
-.btn:hover {
-  background-image: var(--hatch);
-  border-color: var(--blue);
-  color: var(--blue);
-}
 .btn-ink {
   background: var(--blue);
   border-color: var(--blue);
   color: var(--paper);
+  position: relative;
+  border-radius: 0;
 }
-.btn-ink:hover {
-  background: var(--paper) var(--hatch);
-  color: var(--blue);
+.btn-ink::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  background: var(--hatch);
+  z-index: -1;
+  transition: transform 0.2s ease;
+}
+.btn-ink:is(:hover, :focus-visible)::before {
+  transform: translate(5px, 5px);
 }
 .portrait {
   z-index: 2;
@@ -318,13 +368,16 @@ a {
   margin: 0 0 28px;
 }
 .prose a {
-  text-decoration-color: var(--blue);
-  text-underline-offset: 5px;
-  text-decoration-thickness: 1px;
-  transition: color 0.2s;
-}
-.prose a:hover {
   color: var(--blue);
+  text-decoration: underline 1px;
+  text-decoration-color: rgb(31 52 148 / 38%);
+  text-underline-offset: 0.15em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.prose a:is(:hover, :focus-visible) {
+  text-decoration-color: transparent;
+  background: var(--hatch) left bottom / 100% 4px no-repeat;
 }
 
 /* Research topics */
@@ -384,15 +437,13 @@ a {
   display: flex;
 }
 .arrow-link {
+  color: var(--blue);
   text-transform: uppercase;
   background: linear-gradient(var(--blue), var(--blue)) 0 calc(100% - 10px) /
     100% 1px no-repeat;
   padding: 12px 0;
   text-decoration: none;
   display: inline-block;
-}
-.arrow-link:hover {
-  color: var(--blue);
 }
 .papers {
   grid-template-columns: 1fr 1fr;
@@ -428,6 +479,8 @@ a {
   left: -1px;
 }
 .paper-body {
+  display: flex;
+  flex-direction: column;
   border: 1px solid var(--ink);
   border-top: none;
   padding: 20px 20px 8px;
@@ -449,7 +502,11 @@ a {
   margin: 0 0 20px;
   line-height: 1.55;
 }
+.paper-body .links {
+  margin-top: auto;
+}
 .links {
+  color: var(--blue);
   text-transform: uppercase;
   gap: 20px;
   display: flex;
@@ -460,8 +517,11 @@ a {
   padding: 12px 0;
   display: inline-block;
 }
-.links a:hover {
-  color: var(--blue);
+.links a:is(:hover, :focus-visible),
+.action-link:is(:hover, :focus-visible),
+.arrow-link:is(:hover, :focus-visible),
+.pub-links button:is(:hover, :focus-visible) {
+  background: var(--hatch) left calc(100% - 9px) / 100% 4px no-repeat;
 }
 
 /* Talks */
@@ -469,7 +529,6 @@ a {
   aspect-ratio: 16/9;
   border: 1px solid var(--ink);
   background: var(--paper);
-  cursor: pointer;
   width: 100%;
   color: var(--ink);
   padding: 0;
@@ -554,6 +613,8 @@ a {
   position: relative;
 }
 .profiles {
+  margin-left: -4px;
+  color: var(--blue);
   font-size: var(--s-big);
   flex-wrap: wrap;
   gap: 12px 32px;
@@ -569,11 +630,8 @@ a {
   text-decoration: none;
   display: inline-block;
 }
-.profiles {
-  margin-left: -4px;
-}
-.profiles a:hover {
-  color: var(--blue);
+.profiles a:is(:hover, :focus-visible) {
+  background: var(--hatch) left calc(100% - 4px) / 100% 5px no-repeat;
 }
 .footer {
   color: var(--soft);
@@ -717,7 +775,6 @@ a {
 .more {
   font: inherit;
   color: inherit;
-  cursor: pointer;
   text-underline-offset: 4px;
   background: 0 0;
   border: 0;
@@ -734,7 +791,6 @@ a {
   margin: 0;
 }
 .pub-links {
-  color: var(--blue);
   flex-wrap: wrap;
   gap: 0 24px;
 }
@@ -743,13 +799,9 @@ a {
   letter-spacing: inherit;
   text-transform: uppercase;
   color: inherit;
-  cursor: pointer;
   background: 0 0;
   border: 0;
   padding: 12px 0;
-}
-.pub-links :is(a, button):is(:hover, :focus-visible) {
-  background: var(--hatch) left calc(100% - 9px) / 100% 4px no-repeat;
 }
 .pub-links button[aria-expanded="true"] {
   background: none;
@@ -778,7 +830,25 @@ a {
 }
 .pub-panel .btn {
   background: var(--paper);
-  cursor: pointer;
+}
+.pub-panel .btn:is(:hover, :focus-visible) {
+  background-image: var(--hatch);
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+/* Native SVG cursors keep the click point at the arrow tip or fingertip. */
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  html {
+    cursor: url("../img/cursor-arrow.svg") 3 2, auto;
+  }
+  :is(.prose, .topic-cap, .paper-body, .pub-main, .hero-text) p,
+  .pub-title, .pub-panel pre, .email {
+    cursor: text;
+  }
+  a, button {
+    cursor: url("../img/cursor-hand.svg") 11 2, pointer;
+  }
 }
 
 /* Narrow screens */
@@ -849,6 +919,12 @@ a {
   }
 }
 @media (max-width: 520px) {
+  .actions {
+    gap: clamp(12px, 10vw - 20px, 24px);
+  }
+  .actions .btn {
+    padding-inline: clamp(10px, 10vw - 22px, 18px);
+  }
   .brand {
     display: none;
   }
