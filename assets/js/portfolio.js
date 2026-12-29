@@ -22,6 +22,46 @@
     });
   }
 
+  function enableCopy(button, source) {
+    let reset;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(source.textContent);
+        button.textContent = 'Copied';
+      } catch {
+        // Leave the text selected for manual copying if access is denied.
+        window.getSelection().selectAllChildren(source);
+        button.textContent = 'Selected — copy manually';
+      }
+      clearTimeout(reset);
+      reset = setTimeout(() => { button.textContent = 'Copy'; }, 2500);
+    });
+  }
+
+  const emailToggle = document.querySelector('.email-toggle');
+  if (emailToggle) {
+    const details = document.getElementById(emailToggle.getAttribute('aria-controls'));
+    const link = details.querySelector('.email-address');
+    const copy = details.querySelector('button');
+    enableCopy(copy, link);
+    emailToggle.hidden = false;
+    emailToggle.addEventListener('click', () => {
+      const opening = details.hidden;
+      if (opening) {
+        const email = link.dataset.address.replace(' [at] ', '@').replaceAll(' dot ', '.');
+        link.textContent = email;
+        link.href = 'mailto:' + email;
+        copy.textContent = 'Copy';
+      } else {
+        link.textContent = '';
+        link.removeAttribute('href');
+      }
+      emailToggle.setAttribute('aria-expanded', String(opening));
+      details.hidden = !opening;
+      if (opening) details.scrollIntoView({ block: 'nearest' });
+    });
+  }
+
   for (const paper of document.querySelectorAll('.pub')) {
     const more = paper.querySelector('.more');
     more?.addEventListener('click', () => {
@@ -42,16 +82,6 @@
     }
 
     const copy = paper.querySelector('.pub-panel .btn');
-    copy?.addEventListener('click', async () => {
-      const citation = paper.querySelector('pre');
-      try {
-        await navigator.clipboard.writeText(citation.textContent);
-        copy.textContent = 'Copied';
-      } catch {
-        // Leave the citation selected for manual copying if access is denied.
-        window.getSelection().selectAllChildren(citation);
-        copy.textContent = 'Selected — copy manually';
-      }
-    });
+    if (copy) enableCopy(copy, paper.querySelector('pre'));
   }
 })();
