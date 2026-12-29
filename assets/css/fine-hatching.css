@@ -734,6 +734,7 @@ a {
   margin: 0;
 }
 .pub-links {
+  color: var(--blue);
   flex-wrap: wrap;
   gap: 0 24px;
 }
@@ -747,15 +748,13 @@ a {
   border: 0;
   padding: 12px 0;
 }
-.pub-links button[aria-expanded="true"] {
-  color: var(--blue);
-  text-decoration: underline;
-  text-decoration-color: var(--blue);
-  text-underline-offset: 4px;
+.pub-links :is(a, button):is(:hover, :focus-visible) {
+  background: var(--hatch) left calc(100% - 9px) / 100% 4px no-repeat;
 }
-.pub-links a:hover,
-.pub-links button:hover {
-  color: var(--blue);
+.pub-links button[aria-expanded="true"] {
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .pub-panel {
   border: 1px solid var(--ink);
