@@ -633,7 +633,7 @@ a {
   content: "−" / "";
 }
 .email-details {
-  /* Keep the address next in tab order, but below the row of profiles. */
+  /* Keep Copy next in tab order, but below the row of profiles. */
   order: 1;
   flex-basis: 100%;
   display: flex;
@@ -648,11 +648,7 @@ a {
   color: var(--ink);
   font-size: clamp(1.375rem, 2.2vw, 2rem);
   overflow-wrap: anywhere;
-  text-decoration: underline 1px var(--blue);
-  text-underline-offset: 0.16em;
-}
-.email-address:is(:hover, :focus-visible) {
-  color: var(--blue);
+  cursor: text;
 }
 .email-details .btn {
   min-width: 86px;

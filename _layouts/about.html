@@ -97,7 +97,7 @@ layout: fine-hatching
       {% if site.data.site_details.email_display %}
         <button class="email-toggle" type="button" aria-expanded="false" aria-controls="email-details" hidden>Email</button>
         <div class="email-details" id="email-details" hidden>
-          <a class="email-address" data-address="{{ site.data.site_details.email_display | escape }}"></a>
+          <span class="email-address">{{ site.data.site_details.email_display | escape }}</span>
           <button class="btn" type="button" aria-live="polite">Copy</button>
         </div>
         <noscript>{{ site.data.site_details.email_display | escape }}</noscript>

@@ -41,21 +41,13 @@
   const emailToggle = document.querySelector('.email-toggle');
   if (emailToggle) {
     const details = document.getElementById(emailToggle.getAttribute('aria-controls'));
-    const link = details.querySelector('.email-address');
     const copy = details.querySelector('button');
-    enableCopy(copy, link);
+    // Keep the displayed and copied address obfuscated, even after expansion.
+    enableCopy(copy, details.querySelector('.email-address'));
     emailToggle.hidden = false;
     emailToggle.addEventListener('click', () => {
       const opening = details.hidden;
-      if (opening) {
-        const email = link.dataset.address.replace(' [at] ', '@').replaceAll(' dot ', '.');
-        link.textContent = email;
-        link.href = 'mailto:' + email;
-        copy.textContent = 'Copy';
-      } else {
-        link.textContent = '';
-        link.removeAttribute('href');
-      }
+      if (opening) copy.textContent = 'Copy';
       emailToggle.setAttribute('aria-expanded', String(opening));
       details.hidden = !opening;
       if (opening) details.scrollIntoView({ block: 'nearest' });
