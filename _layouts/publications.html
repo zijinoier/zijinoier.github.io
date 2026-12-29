@@ -1,0 +1,33 @@
+---
+layout: fine-hatching
+---
+{% publication_groups %}
+<section class="wrap pubs-hero">
+  <div>
+    <h1 class="giant">{{ page.title }}</h1>
+    <p class="tagline">{{ page.subtitle }}</p>
+    <p class="mono pubs-note">{{ page.description }}</p>
+  </div>
+  <div class="pubs-art">
+    <canvas class="fill" data-shape="layers" aria-hidden="true"></canvas>
+  </div>
+</section>
+
+<nav class="wrap years" aria-label="Years">
+  {% for group in publication_groups %}
+    <a class="mono year-link" href="#y{{ group[0] }}">{{ group[0] }}</a>
+  {% endfor %}
+</nav>
+
+{% assign number = publication_count %}
+{% for group in publication_groups %}
+  <section class="wrap two-col year-block" id="y{{ group[0] }}">
+    <h2 class="year">{{ group[0] }}</h2>
+    <ol class="pub-list" reversed start="{{ number }}">
+      {% for entry in group[1] %}
+        {% include publication.html %}
+        {% assign number = number | minus: 1 %}
+      {% endfor %}
+    </ol>
+  </section>
+{% endfor %}

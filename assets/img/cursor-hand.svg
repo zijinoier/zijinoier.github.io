@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="29" height="31" viewBox="0 0 29 31">
+  <defs>
+    <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M-1 1 1-1M0 4 4 0M3 5 5 3" stroke="#1f3494" stroke-width=".9"/>
+    </pattern>
+    <path id="hand" d="M9 16V4.5a2.25 2.25 0 0 1 4.5 0V11a2.25 2.25 0 0 1 4.5 0v1.5a2.25 2.25 0 0 1 4.5 0V15a2 2 0 0 1 4 0v4c0 3-2.5 6-2.5 9H10c0-2.5-1.5-4-3-6l-4.3-6c-1.6-2.3 1-4.8 3.3-3Z"/>
+  </defs>
+  <g stroke-linejoin="round">
+    <use href="#hand" stroke="#f4f1e8" stroke-width="3.6" fill="#f4f1e8"/>
+    <path d="M9 16H26v4l-2.5 8H10l-1-4-5-7Z" fill="url(#hatch)"/>
+    <use href="#hand" stroke="#1f3494" stroke-width="1.65" fill="none"/>
+    <path d="M13.5 10v4M18 11v3.5M22.5 13v3M10 26h14" stroke="#1f3494" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+</svg>

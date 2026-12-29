@@ -1,0 +1,56 @@
+<li class="pub" id="{{ entry.key | escape }}">
+  <div class="pub-side">
+    <span class="mono pub-n">{% if number < 10 %}0{% endif %}{{ number }}</span>
+    {% if entry.abbr and entry.preview == nil %}<span class="mono pub-badge">{{ entry.abbr | escape }}</span>{% endif %}
+  </div>
+  <div class="pub-main">
+    <h3 class="pub-title">{{ entry.title | escape | replace: '&#39;', '’' }}</h3>
+    <p class="pub-authors">
+      {%- assign limit = site.max_author_limit | default: entry.author_array.size -%}
+      {%- assign extra = entry.author_array.size | minus: limit -%}
+      {%- for author in entry.author_array -%}
+        {%- if forloop.index0 == limit -%}
+          <span>, and <button type="button" class="more">{{ extra }} more author{% if extra > 1 %}s{% endif %}</button></span><span hidden>
+        {%- endif -%}
+        {%- assign surname = author.last | remove: '*' -%}
+        {%- assign is_self = false -%}
+        {%- if site.scholar.last_name contains surname and site.scholar.first_name contains author.first -%}
+          {%- assign is_self = true -%}
+        {%- endif -%}
+        {%- capture full_name -%}{{ author.first }} {{ author.last }}{%- endcapture -%}
+        <span>{% unless forloop.first %}, {% endunless %}<span{% if is_self %} class="me"{% endif %}>{{ full_name | strip | escape }}</span></span>
+      {%- endfor -%}
+      {%- if extra > 0 %}</span>{% endif -%}
+    </p>
+    <p class="mono pub-venue">
+      {%- if entry.booktitle %}In {{ entry.booktitle | escape }}{% else %}{{ entry.journal | default: entry.school | escape }}{% endif %}, {{ entry.year }}
+    </p>
+    <div class="links mono pub-links">
+      {% if entry.abstract %}
+        <button type="button" aria-expanded="false" aria-controls="abstract-{{ number }}">Abstract</button>
+      {% endif %}
+      {% if entry.arxiv %}<a href="https://arxiv.org/abs/{{ entry.arxiv }}">arXiv</a>{% endif %}
+      {% assign resources = 'HTML,Video,Demo,PDF,Supp,Blog,Code,Poster,Slides,Website' | split: ',' %}
+      {% for label in resources %}
+        {% assign field = label | downcase %}
+        {% assign url = entry[field] %}
+        {% if url %}
+          {% unless url contains '://' %}{% assign url = url | prepend: '/assets/pdf/' | relative_url %}{% endunless %}
+          <a href="{{ url | escape }}" target="_blank" rel="noopener">{{ label }}</a>
+        {% endif %}
+      {% endfor %}
+      {% if entry.bibtex_show == 'true' %}
+        <button type="button" aria-expanded="false" aria-controls="bib-{{ number }}">BibTeX</button>
+      {% endif %}
+    </div>
+    {% if entry.abstract %}
+      <div class="pub-panel" id="abstract-{{ number }}" hidden><p>{{ entry.abstract | escape }}</p></div>
+    {% endif %}
+    {% if entry.bibtex_show == 'true' %}
+      <div class="pub-panel" id="bib-{{ number }}" hidden>
+        <pre>{{ entry.bibtex | hideCustomBibtex | strip | escape }}</pre>
+        <button class="btn" type="button" aria-live="polite">Copy</button>
+      </div>
+    {% endif %}
+  </div>
+</li>
